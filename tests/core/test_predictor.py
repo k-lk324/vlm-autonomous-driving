@@ -131,6 +131,38 @@ class TestPredictorConfidence(unittest.TestCase):
             self.assertIn("yolo_detections", predictor.last_predict_details)
             self.assertEqual(len(predictor.last_predict_details["yolo_detections"]), 1)
 
+class TestBackendInitialization(unittest.TestCase):
+
+    def test_backend_selection(self):
+        backends = {
+            "gemini": "GeminiClient",
+            "ollama": "OllamaClient",
+            "llama_cpp": "LlamaCppClient",
+            "groq": "GroqClient",
+            "opencode_zen": "OpenCodeZenClient",
+        }
+
+        for backend, client_class in backends.items():
+            with self.subTest(backend=backend):
+                predictor = SemanticDrivingPredictor.__new__(
+                    SemanticDrivingPredictor
+                )
+
+                backend_config = {"model_name": "test-model"}
+
+                predictor.config = {
+                    "system": {"active_llm": backend},
+                    "llm": {backend: backend_config},
+                }
+
+                with patch(
+                    f"src.core.prediction.predictor.{client_class}"
+                ) as mock_client:
+                    result = predictor._initialize_llm()
+
+                    mock_client.assert_called_once_with(backend_config)
+                    self.assertIs(result, mock_client.return_value)
+
 
 if __name__ == "__main__":
     unittest.main()

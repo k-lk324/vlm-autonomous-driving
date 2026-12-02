@@ -1,6 +1,4 @@
 from typing import List
-from llama_cpp import Llama
-from llama_cpp.llama_chat_format import Qwen35ChatHandler
 import cv2
 import base64
 import numpy as np
@@ -9,35 +7,33 @@ from .base_llm import BaseLLMClient
 
 class LlamaCppClient(BaseLLMClient):
     def __init__(self, config):
+        try:
+            from llama_cpp import Llama
+        except ImportError as e:
+            raise ImportError(
+                "The llama_cpp backend requires llama-cpp-python."
+            ) from e
+
         self.model_path = config['model_path']
-        self.mmproj_path = config.get('mmproj_path') 
+        self.mmproj_path = config.get('mmproj_path')
         self.max_tokens = config.get('max_tokens', 150)
         self.temperature = config.get('temperature', 0.1)
-        
-        # Fetch the thinking parameter from config (defaults to False)
         self.thinking_enabled = config.get('thinking_enabled', False)
 
         print("[INFO] Loading Vision Handler...")
-        # if self.mmproj_path:
-        #     chat_handler = Qwen35ChatHandler(
-        #         mmproj_path=self.mmproj_path,
-        #         enable_thinking=self.thinking_enabled,
-        #         preserve_thinking=False,
-        #         image_max_tokens=256
-        #         )
-        # else:
-        #     chat_handler = None
+
+        # Multimodal vision handler is not currently configured.
         chat_handler = None
 
         print("[INFO] Loading Llama.cpp Model into memory...")
+
         self.llm = Llama(
             model_path=self.model_path,
             chat_handler=chat_handler,
-            n_ctx=2048,           # Strictly limit context to protect VRAM
+            n_ctx=2048,
             n_gpu_layers=-1,
             logits_all=False,
             verbose=True,
-
         )
 
     def generate(self, prompt: str, images: List[np.ndarray]) -> str:
