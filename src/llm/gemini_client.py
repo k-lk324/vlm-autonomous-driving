@@ -268,7 +268,7 @@ class GeminiClient(BaseLLMClient):
             }
         }
         
-        url = f"{self.base_url}/{self.model_name}:generateContent?key={self.api_key}"
+        url = f"{self.base_url}/{self.model_name}:generateContent"
         
         response = None
         for attempt in range(self.max_retries + 1):
@@ -277,9 +277,12 @@ class GeminiClient(BaseLLMClient):
             
             try:
                 response = requests.post(
-                    url, 
-                    json=payload, 
-                    headers={"Content-Type": "application/json"},
+                    url,
+                    json=payload,
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": self.api_key,
+                    },
                     timeout=(5, 15)
                 )
                 
@@ -335,7 +338,7 @@ class GeminiClient(BaseLLMClient):
                     continue
                 else:
                     raise NetworkTimeoutError(
-                        f"Gemini API request timed out after {self.max_retries} retries (Connect: 5s, Read: 60s): {e}",
+                        f"Gemini API request timed out after {self.max_retries} retries (Connect: 5s, Read: 15s): {e}",
                         details={"attempts": self.max_retries + 1}
                     ) from e
             except requests.exceptions.ConnectionError as e:
