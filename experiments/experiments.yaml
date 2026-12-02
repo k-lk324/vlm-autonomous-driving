@@ -1,0 +1,459 @@
+# =========================================================================
+# MASTER OFFLINE EXPERIMENT SUITE CONFIGURATION (Section 4.1)
+# Sequential execution queue for all Section 4.1 evaluation runs across:
+# - Gemini 3.5 Flash Lite (Cloud)
+# - Gemma4:E4B (Local Open Source)
+# - Gemma4:E2B (Local Open Source)
+# - YOLOE-Only Baseline (Decision Tree)
+# =========================================================================
+
+queue:
+  # -----------------------------------------------------------------------
+  # 4.1.1 Prompt Complexity and Scale Sensitivity
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.1a: Gemini 3.5 Flash Lite - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemini_long"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1b: Gemini 3.5 Flash Lite - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemini_short"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "short"
+
+  - name: "Exp 4.1.1c: Gemma4 E4B - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e4b_long"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1d: Gemma4 E4B - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e4b_short"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+
+  - name: "Exp 4.1.1e: Gemma4 E2B - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e2b_long"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1f: Gemma4 E2B - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e2b_short"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+
+  # -----------------------------------------------------------------------
+  # 4.1.2 Chain-of-Thought (Thinking) vs Direct Prediction
+  # (Using winning prompt from 4.1.1: Long for Gemini & E4B, Short for E2B)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.2a: Gemini 3.5 Flash Lite - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemini_cot"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2b: Gemini 3.5 Flash Lite - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemini_direct"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "direct"
+
+  - name: "Exp 4.1.2c: Gemma4 E4B - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e4b_cot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2d: Gemma4 E4B - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e4b_direct"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "direct"
+
+  - name: "Exp 4.1.2e: Gemma4 E2B - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e2b_cot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2f: Gemma4 E2B - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e2b_direct"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.schema_mode: "direct"
+
+  # -----------------------------------------------------------------------
+  # 4.1.3 Confidence Field Calibration
+  # (Using winning prompt: Long for Gemini & E4B, Short for E2B)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.3a: Gemini 3.5 Flash Lite - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemini_with_confidence"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3b: Gemini 3.5 Flash Lite - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemini_no_confidence"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+
+  - name: "Exp 4.1.3c: Gemma4 E4B - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e4b_with_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3d: Gemma4 E4B - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e4b_no_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+
+  - name: "Exp 4.1.3e: Gemma4 E2B - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e2b_with_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3f: Gemma4 E2B - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e2b_no_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+
+  # -----------------------------------------------------------------------
+  # 4.1.4 Preprocessing Impact Analysis
+  # (Using winning prompt: Long for Gemini & E4B, Short for E2B; include_confidence: false)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.4a: Gemini 3.5 Flash Lite - Raw Camera Frames"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_raw"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4b: Gemini 3.5 Flash Lite - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_crop"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4c: Gemini 3.5 Flash Lite - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_saliency"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+
+  - name: "Exp 4.1.4d: Gemma4 E4B - Raw Camera Frames"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_raw"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4e: Gemma4 E4B - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4f: Gemma4 E4B - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+
+  - name: "Exp 4.1.4g: Gemma4 E2B - Raw Camera Frames"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_raw"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4h: Gemma4 E2B - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4i: Gemma4 E2B - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+
+  # -----------------------------------------------------------------------
+  # 4.1.5 Sequential Multi-Call Processing (2-Pass Architecture)
+  # (Using winning prompt: Long for Gemini & E4B, Short for E2B; include_confidence: false)
+  # (Each 2-pass run automatically captures Pass 1 baseline, Pass 2 refined, & delta)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.5a: Gemini 3.5 Flash Lite - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemini_two_pass"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: false
+      second_pass.enabled: true
+
+  - name: "Exp 4.1.5b: Gemma4 E4B - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemma4_e4b_two_pass"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      second_pass.enabled: true
+
+  - name: "Exp 4.1.5c: Gemma4 E2B - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemma4_e2b_two_pass"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      second_pass.enabled: true
+
+  # -----------------------------------------------------------------------
+  # 4.1.6 YOLOE-Only Decision Tree Baseline
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.6: YOLOE-Only Decision Tree Baseline"
+    results_dir: "results/exp_4_1_6_yoloe_baseline"
+    overrides:
+      system.active_llm: "yoloe_baseline"
+
+  # -----------------------------------------------------------------------
+  # 4.1.7 YOLOE Detections in Prompt (Hybrid Vision-Language Integration)
+  # (Using winning prompt: Long for Gemini & E4B, Short for E2B; include_confidence: false)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.7a: Gemini 3.5 Flash Lite - YOLOE Detections in Prompt"
+    results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemini_yolo_prompt"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: false
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+
+  - name: "Exp 4.1.7b: Gemma4 E4B - YOLOE Detections in Prompt"
+    results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemma4_e4b_yolo_prompt"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+
+  - name: "Exp 4.1.7c: Gemma4 E2B - YOLOE Detections in Prompt"
+    results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemma4_e2b_yolo_prompt"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+
+  # -----------------------------------------------------------------------
+  # 4.1.8 YOLOE Open-Vocabulary Zero-Shot Detection (Text Prompt Only, No Reference Images)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.8a: YOLOE Zero-Shot Only Baseline (No Ref Images, Vocab Only)"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/yoloe_zero_shot_baseline"
+    overrides:
+      system.active_llm: "yoloe_baseline"
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "parking space", "roundabout sign", "roundabout circle", "car"]
+
+  - name: "Exp 4.1.8b: Gemini 3.5 Flash Lite - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemini_yolo_zero_shot"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: false
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "parking space", "roundabout sign", "roundabout circle", "car"]
+
+  - name: "Exp 4.1.8c: Gemma4 E4B - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemma4_e4b_yolo_zero_shot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "parking space", "roundabout sign", "roundabout circle", "car"]
+
+  - name: "Exp 4.1.8d: Gemma4 E2B - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemma4_e2b_yolo_zero_shot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "parking space", "roundabout sign", "roundabout circle", "car"]

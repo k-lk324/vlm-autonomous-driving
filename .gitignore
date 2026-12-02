@@ -1,0 +1,12 @@
+.env
+/data/
+.venv/
+__pycache__/
+*.csv
+runs/
+mobileclip2_b.ts
+logs/
+*.log
+weights/
+# Temporary configuration backups
+config.yaml.backup

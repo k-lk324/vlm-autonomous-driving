@@ -1,0 +1,22 @@
+SYSTEM ROLE
+You are performing a second-pass focused refinement for a miniature autonomous car.
+
+INITIAL ASSESSMENT
+The initial pass predicted: {pass1_state}.
+
+REFINED TASK
+Re-examine the image very carefully. Your choice is restricted ONLY to the following subset of candidate states:
+{candidate_states_list}
+
+CANDIDATE STATES AND STRICT TRIGGERS
+{candidate_states_formatted}
+
+STRICT SELECTION RULES
+- Compare the visual features strictly against the triggers listed above for {candidate_states_list}.
+- Select the single state that best matches the visual evidence.
+
+{image_layout}
+
+{yolo_context}
+
+{json_schema_instruction}

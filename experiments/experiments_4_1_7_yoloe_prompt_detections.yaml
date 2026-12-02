@@ -1,0 +1,54 @@
+# =========================================================================
+# EXPERIMENT 4.1.7: YOLOE Detections in Prompt (Hybrid Vision-Language)
+# Injecting open-vocabulary YOLOE object detections (bounding boxes,
+# confidences, and spatial tags) directly into the VLM prompt context.
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  # - name: "Exp 4.1.7a: Gemini 3.5 Flash Lite - YOLOE Detections in Prompt"
+  #   results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemini_yolo_prompt"
+  #   overrides:
+  #     system.active_llm: "gemini"
+  #     llm.gemini.model_name: "gemini-3.5-flash-lite"
+  #     llm.gemini.temperature: 0.0
+  #     experiment.prompt_version: "long"
+  #     experiment.include_confidence: false
+  #     preprocessing.include_raw: true
+  #     preprocessing.include_cropped: false
+  #     preprocessing.include_saliency: false
+  #     preprocessing.stitch_frames: false
+  #     yolo.enabled: true
+  #     yolo.confidence_threshold: 0.3
+      
+
+  - name: "Exp 4.1.7b: Gemma4 E4B - YOLOE Detections in Prompt"
+    results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemma4_e4b_yolo_prompt"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+
+
+  - name: "Exp 4.1.7c: Gemma4 E2B - YOLOE Detections in Prompt"
+    results_dir: "results/exp_4_1_7_yoloe_prompt_detections/gemma4_e2b_yolo_prompt"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3

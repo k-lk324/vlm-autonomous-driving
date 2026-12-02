@@ -1,0 +1,82 @@
+# =========================================================================
+# EXPERIMENT 4.1.8: YOLOE Zero-Shot (Vocab-Only, Without Reference Images)
+# Evaluating open-vocabulary zero-shot text-prompt detection without visual
+# reference image exemplars across standalone decision tree and VLM pipelines.
+# =========================================================================
+
+queue:
+  # -----------------------------------------------------------------------
+  # 4.1.8a: YOLOE Zero-Shot Only Baseline (Decision Tree, Text Vocab Only)
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.8a: YOLOE Zero-Shot Only Baseline (No Ref Images, Vocab Only)"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/yoloe_zero_shot_baseline"
+    overrides:
+      system.active_llm: "yoloe_baseline"
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "roundabout sign", "roundabout circle", "car"]
+
+  # -----------------------------------------------------------------------
+  # 4.1.8b: Gemini 3.5 Flash Lite + YOLOE Zero-Shot Detections in Prompt
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.8b: Gemini 3.5 Flash Lite - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemini_yolo_zero_shot"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: false
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "roundabout sign", "roundabout circle", "car"]
+
+  # -----------------------------------------------------------------------
+  # 4.1.8c: Gemma4 E4B + YOLOE Zero-Shot Detections in Prompt
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.8c: Gemma4 E4B - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemma4_e4b_yolo_zero_shot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "roundabout sign", "roundabout circle", "car"]
+
+  # -----------------------------------------------------------------------
+  # 4.1.8d: Gemma4 E2B + YOLOE Zero-Shot Detections in Prompt
+  # -----------------------------------------------------------------------
+  - name: "Exp 4.1.8d: Gemma4 E2B - YOLOE Zero-Shot Detections in Prompt"
+    results_dir: "results/exp_4_1_8_yoloe_zero_shot/gemma4_e2b_yolo_zero_shot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      yolo.enabled: true
+      yolo.confidence_threshold: 0.3
+      yolo.visual_prompt.enabled: false
+      yolo.text_prompt.enabled: true
+      yolo.text_prompt.target_classes: ["stop sign", "traffic light", "parking sign", "roundabout sign", "roundabout circle", "car"]

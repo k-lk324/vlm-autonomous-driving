@@ -1,0 +1,85 @@
+# =========================================================================
+# EXPERIMENT 4.1.4.3: Remaining Preprocessing & Stitched Combinations
+# =========================================================================
+
+queue:
+  # Gemini 3.5 Flash Lite
+  - name: "Exp 4.1.4.3a: Gemini - Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemini_crop_saliency"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+
+  - name: "Exp 4.1.4.3b: Gemini - Raw + Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemini_all"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+
+  # Gemma4 E4B
+  - name: "Exp 4.1.4.3c: Gemma4 E4B - Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e4b_crop_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+
+  - name: "Exp 4.1.4.3d: Gemma4 E4B - Raw + Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e4b_all"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+
+  # Gemma4 E2B
+  - name: "Exp 4.1.4.3e: Gemma4 E2B - Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e2b_crop_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+
+  - name: "Exp 4.1.4.3f: Gemma4 E2B - Raw + Cropped + Saliency (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e2b_all"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true

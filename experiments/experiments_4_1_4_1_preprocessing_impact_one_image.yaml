@@ -1,0 +1,102 @@
+# =========================================================================
+# EXPERIMENT 4.1.4.1: Preprocessing Impact Analysis
+# Variables: Raw camera frames vs Center cropping vs Spectral Residual Saliency masking
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  - name: "Exp 4.1.4.1a: Gemini 3.5 Flash Lite - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_crop"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4.1b: Gemini 3.5 Flash Lite - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_saliency"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+
+  - name: "Exp 4.1.4.1c: Gemma4 E4B - Raw Camera Frames"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_raw"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4.1d: Gemma4 E4B - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4.1e: Gemma4 E4B - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e4b_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+
+  - name: "Exp 4.1.4.1f: Gemma4 E2B - Raw Camera Frames"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_raw"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4.1g: Gemma4 E2B - Center Cropped Context"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+
+  - name: "Exp 4.1.4.1h: Gemma4 E2B - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemma4_e2b_saliency"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true

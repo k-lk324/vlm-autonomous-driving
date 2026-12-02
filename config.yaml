@@ -1,0 +1,151 @@
+# Core System Settings
+system:
+  # Selected Model Backend: "gemini" | "ollama" | "llama_cpp" | "groq" | "opencode_zen" | "yoloe_baseline"
+  active_llm: "gemini" 
+  
+  # Valid driving state classification categories
+  valid_states:
+    - "INTERSECTION"
+    - "ROUNDABOUT"
+    - "PARKING"
+    - "NONE"
+
+# Experiment Settings (Offline Evaluation Variables)
+experiment:
+  # System Prompt Version: "long" (detailed) | "short" (simple)
+  prompt_version: "long"
+  
+  # JSON Schema Complexity Mode: "cot" (Chain-of-Thought with step1_scan & step2_check) | "direct" (Direct prediction)
+  schema_mode: "cot"
+  
+  # Confidence Field Calibration: true (include confidence) | false (omit confidence)
+  include_confidence: false
+
+# LLM Provider Configurations
+# Temperature is set to 0.0 to minimize sampling variability during evaluation.
+llm:
+  gemini:
+    # Model Options: "gemini-3.5-flash-lite" | "gemini-3.1-flash-lite"
+    model_name: "gemini-3.5-flash-lite"
+    temperature: 0.0
+    max_tokens: 1024
+    thinking: false
+    max_retries: 2
+    
+  ollama:
+    # Model Options: "gemma4:e4b" | "gemma4:e2b" | "qwen3.5:4b"
+    model_name: "gemma4:e4b"
+    url: "http://localhost:11434/api/generate"
+    temperature: 0.0
+    max_tokens: 256
+    thinking: false
+    batch_sleep_interval: 100
+    batch_sleep_seconds: 1.0
+
+  llama_cpp:
+    model_path: "weights/Qwen3.5-4B-Q4_K_M.gguf"
+    mmproj_path: "weights/mmproj-F16.gguf"
+    temperature: 0.0
+    max_tokens: 256
+
+  groq:
+    base_url: "https://api.groq.com/openai/v1"
+    model_name: "qwen/qwen3.6-27b"
+    temperature: 0.0
+    max_tokens: 1024
+    thinking: false
+    max_retries: 0
+
+  opencode_zen:
+    base_url: "https://opencode.ai/zen/v1"
+    model_name: "mimo-v2.5-free"
+    temperature: 0.0
+    max_tokens: 2048
+    thinking: false
+    max_retries: 0
+
+# Object Detection (YOLO) Settings
+yolo:
+  enabled: false
+  model_path: "weights/yoloe-26s-seg.pt"
+  confidence_threshold: 0.3
+  
+  text_prompt:
+    enabled: true
+    confidence_threshold: 0.3
+    target_classes: ["stop sign", "traffic light", "car"]
+    
+  visual_prompt:
+    enabled: true
+    confidence_threshold: 0.5
+    refer_image: "data/vlm_evaluation_set/roundabout/20250624_080916_997_color.jpg"
+    objects:
+      - name: "roundabout sign"
+        bbox: [675, 74, 759, 161]
+      - name: "roundabout circle"
+        bbox: [176, 147, 489, 190]
+
+    # Multiple reference images containing query templates
+    refer_images:
+      - path: "data/vlm_evaluation_set/roundabout/20250624_080916_997_color.jpg"
+        objects:
+          - name: "roundabout sign"
+            bbox: [675, 74, 759, 161]
+          - name: "roundabout circle"
+            bbox: [176, 147, 489, 190]
+      - path: "data/vlm_evaluation_set/roundabout/20250624_081017_055_color.jpg"
+        objects:
+          - name: "roundabout sign"
+            bbox: [153, 80, 209, 133]
+          - name: "roundabout circle"
+            bbox: [180, 142, 448, 172]
+      - path: "data/vlm_evaluation_set/roundabout/20250624_080914_001_color.jpg"
+        objects:
+          - name: "roundabout sign"
+            bbox: [530, 93, 564, 130]
+          - name: "roundabout circle"
+            bbox: [242, 139, 472, 163]
+      - path: "data/vlm_evaluation_set/roundabout/20250624_080919_315_color.jpg"
+        objects:
+          - name: "roundabout circle"
+            bbox: [2, 160, 553, 286]
+      - path: "data/vlm_evaluation_set/roundabout/20250624_081020_158_color.jpg"
+        objects:
+          - name: "roundabout circle"
+            bbox: [45, 160, 533, 257]
+      - path: "data/vlm_evaluation_set/parking/20250624_080511_889_color.jpg"
+        objects:
+          - name: "parking sign"
+            bbox: [577, 84, 628, 135]
+
+# Image Preprocessing Settings
+preprocessing:
+  target_size: 448
+  include_raw: true
+  include_saliency: false
+  include_cropped: false
+  stitch_frames: false 
+  crop_bottom_percentage: 10 
+  
+  # Hyperparameters:
+  saliency_gamma: 0.5        # Contrast exponent (<1.0 boosts mid-saliency features like faint lane lines)
+  saliency_floor: 0.05        # Minimum background brightness multiplier (prevents artificial pitch-black voids)
+  crop_size_ratio: 0.5       # Center crop dimension ratio (0.5 = 50% height & width, 25% of total area)
+
+# File System Paths
+paths:
+  image_dir: "data/vlm_evaluation_set/"
+  ground_truth: "data/vlm_evaluation_set/ground_truth_labels.csv"
+  base_prompt: "prompts/long_prompt.txt"
+  logs_dir: "logs/"
+  runs_dir: "runs/"
+
+# Second-Pass Refinement Settings
+second_pass:
+  enabled: false
+  prompt_template: "prompts/refinement_prompt.txt"
+  state_candidates:
+    NONE: ["NONE", "INTERSECTION", "PARKING"]
+    INTERSECTION: ["INTERSECTION", "ROUNDABOUT"]
+    PARKING: ["PARKING", "INTERSECTION"]
+    ROUNDABOUT: ["ROUNDABOUT", "NONE"]

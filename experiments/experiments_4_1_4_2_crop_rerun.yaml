@@ -1,0 +1,47 @@
+# =========================================================================
+# EXPERIMENT 4.1.4.2 (Rerun): Cropped Preprocessing & Frame Stitching
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  # --- GEMINI 3.5 FLASH LITE ---
+  - name: "Exp 4.1.4.2a: Gemini - Raw + Cropped (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemini_raw_crop"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: true
+
+  # --- GEMMA4 E4B ---
+  - name: "Exp 4.1.4.2c: Gemma4 E4B - Raw + Cropped (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e4b_raw_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: true
+
+  # --- GEMMA4 E2B ---
+  - name: "Exp 4.1.4.2e: Gemma4 E2B - Raw + Cropped (Stitched)"
+    results_dir: "results/exp_4_1_4_2_stitched/gemma4_e2b_raw_crop"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: true
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: true

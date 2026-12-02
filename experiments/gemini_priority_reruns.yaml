@@ -1,0 +1,91 @@
+# =========================================================================
+# HIGH & RECOMMENDED PRIORITY GEMINI RE-RUNS
+# =========================================================================
+# Re-runs of Gemini experiments that previously suffered from rate-limiting
+# (HTTP 429) errors prior to the pacing and backoff timing fixes.
+#
+# Execute via:
+#   python scripts/parameter_sweep.py -e experiments/gemini_priority_reruns.yaml
+# =========================================================================
+
+queue:
+#   # =======================================================================
+#   # TIER 1: HIGH PRIORITY (Severe Rate Limit Frame Drops)
+#   # =======================================================================
+#   - name: "Exp 4.1.5a: Gemini 3.5 Flash Lite - Two-Pass Refinement Architecture"
+#     results_dir: "results/exp_4_1_5_two_pass_architecture/gemini_two_pass"
+#     overrides:
+#       system.active_llm: "gemini"
+#       llm.gemini.model_name: "gemini-3.5-flash-lite"
+#       llm.gemini.temperature: 0.0
+#       experiment.prompt_version: "long"
+#       experiment.schema_mode: "cot"
+#       experiment.include_confidence: false
+#       preprocessing.include_raw: true
+#       preprocessing.include_cropped: false
+#       preprocessing.include_saliency: false
+#       preprocessing.stitch_frames: false
+#       second_pass.enabled: true
+
+  # # =======================================================================
+  # # TIER 2: RECOMMENDED PRIORITY (Benchmark Baselines & Ablation Cleanups)
+  # # =======================================================================
+  # - name: "Exp 4.1.3b: Gemini 3.5 Flash Lite - Without Confidence Field"
+  #   results_dir: "results/exp_4_1_3_confidence_calibration/gemini_no_confidence"
+  #   overrides:
+  #     system.active_llm: "gemini"
+  #     llm.gemini.model_name: "gemini-3.5-flash-lite"
+  #     llm.gemini.temperature: 0.0
+  #     experiment.prompt_version: "long"
+  #     experiment.schema_mode: "cot"
+  #     experiment.include_confidence: false
+  #     preprocessing.include_raw: true
+  #     preprocessing.include_cropped: false
+  #     preprocessing.include_saliency: false
+  #     preprocessing.stitch_frames: false
+  #     second_pass.enabled: false
+
+  # - name: "Exp 4.1.3a: Gemini 3.5 Flash Lite - With Confidence Field"
+  #   results_dir: "results/exp_4_1_3_confidence_calibration/gemini_with_confidence"
+  #   overrides:
+  #     system.active_llm: "gemini"
+  #     llm.gemini.model_name: "gemini-3.5-flash-lite"
+  #     llm.gemini.temperature: 0.0
+  #     experiment.prompt_version: "long"
+  #     experiment.schema_mode: "cot"
+  #     experiment.include_confidence: true
+  #     preprocessing.include_raw: true
+  #     preprocessing.include_cropped: false
+  #     preprocessing.include_saliency: false
+  #     preprocessing.stitch_frames: false
+  #     second_pass.enabled: false
+
+  # - name: "Exp 4.1.2b: Gemini 3.5 Flash Lite - Direct Prediction Schema"
+  #   results_dir: "results/exp_4_1_2_cot_vs_direct/gemini_direct"
+  #   overrides:
+  #     system.active_llm: "gemini"
+  #     llm.gemini.model_name: "gemini-3.5-flash-lite"
+  #     llm.gemini.temperature: 0.0
+  #     experiment.prompt_version: "long"
+  #     experiment.schema_mode: "direct"
+  #     experiment.include_confidence: true
+  #     preprocessing.include_raw: true
+  #     preprocessing.include_cropped: false
+  #     preprocessing.include_saliency: false
+  #     preprocessing.stitch_frames: false
+  #     second_pass.enabled: false
+
+  - name: "Exp 4.1.4c: Gemini 3.5 Flash Lite - Saliency Masking"
+    results_dir: "results/exp_4_1_4_preprocessing_impact/gemini_saliency"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "cot"
+      experiment.include_confidence: false
+      preprocessing.include_raw: false
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: false
+      second_pass.enabled: false

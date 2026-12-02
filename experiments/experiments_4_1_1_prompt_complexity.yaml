@@ -1,0 +1,54 @@
+# =========================================================================
+# EXPERIMENT 4.1.1: Prompt Complexity and Scale Sensitivity
+# Variables: Long, detailed system prompt vs Short, simple prompt
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  - name: "Exp 4.1.1a: Gemini 3.5 Flash Lite - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemini_long"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1b: Gemini 3.5 Flash Lite - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemini_short"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "short"
+
+  - name: "Exp 4.1.1c: Gemma4 E4B - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e4b_long"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1d: Gemma4 E4B - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e4b_short"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+
+  - name: "Exp 4.1.1e: Gemma4 E2B - Long Detailed Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e2b_long"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+
+  - name: "Exp 4.1.1f: Gemma4 E2B - Short Simple Prompt"
+    results_dir: "results/exp_4_1_1_prompt_complexity/gemma4_e2b_short"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"

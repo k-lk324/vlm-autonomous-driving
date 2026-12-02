@@ -1,0 +1,61 @@
+# =========================================================================
+# EXPERIMENT 4.1.3: Confidence Field Calibration
+# Variables: Schema with confidence field vs Schema without confidence field
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+# CAUTION: You must ensure that each model's prompt is the one they performed best with in the previous experiments (4.1.1 and 4.1.2) to ensure fair evaluation.
+
+queue:
+  - name: "Exp 4.1.3a: Gemini 3.5 Flash Lite - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemini_with_confidence"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3b: Gemini 3.5 Flash Lite - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemini_no_confidence"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+
+  - name: "Exp 4.1.3c: Gemma4 E4B - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e4b_with_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3d: Gemma4 E4B - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e4b_no_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+
+  - name: "Exp 4.1.3e: Gemma4 E2B - With Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e2b_with_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: true
+
+  - name: "Exp 4.1.3f: Gemma4 E2B - Without Confidence Field"
+    results_dir: "results/exp_4_1_3_confidence_calibration/gemma4_e2b_no_confidence"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false

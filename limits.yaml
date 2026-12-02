@@ -1,0 +1,38 @@
+# Rate limit and budget configurations for LLM models.
+# The client will match the active model name against these keys (case-insensitive substring match).
+# Set any value to null or 0 to disable that limit.
+
+default:
+  requests_per_minute: 15
+  burst_requests: 2
+  daily_limit: 500
+  max_retries: 0
+  backoff_factor: 2.0
+
+"gemini-3.1-flash-lite":
+  requests_per_minute: 13
+  burst_requests: 2
+  daily_limit: 500
+  max_retries: 0
+  backoff_factor: 2.0
+
+"gemma-4-31b-it":
+  requests_per_minute: 30
+  burst_requests: 3
+  daily_limit: 14400
+  max_retries: 0
+  backoff_factor: 2.0
+
+"gemma-4-26b-a4b-it":
+  requests_per_minute: 30
+  burst_requests: 3
+  daily_limit: 14400
+  max_retries: 0
+  backoff_factor: 2.0
+
+"gemini-3.5-flash-lite":
+  requests_per_minute: 14
+  burst_requests: 1
+  daily_limit: 500
+  max_retries: 2
+  backoff_factor: 2.0

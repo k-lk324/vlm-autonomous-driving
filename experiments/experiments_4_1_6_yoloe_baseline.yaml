@@ -1,0 +1,10 @@
+# =========================================================================
+# EXPERIMENT 4.1.6: YOLOE-Only Decision Tree Baseline
+# Baseline rule-based decision tree classification without invoking VLMs
+# =========================================================================
+
+queue:
+  - name: "Exp 4.1.6: YOLOE-Only Decision Tree Baseline"
+    results_dir: "results/exp_4_1_6_yoloe_baseline"
+    overrides:
+      system.active_llm: "yoloe_baseline"

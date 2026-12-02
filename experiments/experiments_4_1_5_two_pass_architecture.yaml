@@ -1,0 +1,49 @@
+# =========================================================================
+# EXPERIMENT 4.1.5: Sequential Multi-Call Processing (2-Pass Architecture)
+# Evaluation: Each two-pass run automatically captures Pass 1 (Single Pass baseline),
+#             Pass 2 (Refined state), and accuracy delta metrics within the same run.
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  - name: "Exp 4.1.5a: Gemini 3.5 Flash Lite - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemini_two_pass"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: false
+      preprocessing.stitch_frames: false
+      second_pass.enabled: true
+
+  - name: "Exp 4.1.5b: Gemma4 E4B - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemma4_e4b_two_pass"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      second_pass.enabled: true
+
+  - name: "Exp 4.1.5c: Gemma4 E2B - Two-Pass Refinement Architecture"
+    results_dir: "results/exp_4_1_5_two_pass_architecture/gemma4_e2b_two_pass"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.include_confidence: false
+      preprocessing.include_raw: true
+      preprocessing.include_cropped: false
+      preprocessing.include_saliency: true
+      preprocessing.stitch_frames: true
+      second_pass.enabled: true

@@ -1,0 +1,60 @@
+# =========================================================================
+# EXPERIMENT 4.1.2: Chain-of-Thought (Thinking) vs Direct Prediction
+# Variables: Full JSON schema (step1_scan, step2_check) vs Direct schema
+# Models: Gemini 3.5 Flash Lite, Gemma4:E4B, Gemma4:E2B (temperature=0.0)
+# =========================================================================
+
+queue:
+  - name: "Exp 4.1.2a: Gemini 3.5 Flash Lite - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemini_cot"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2b: Gemini 3.5 Flash Lite - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemini_direct"
+    overrides:
+      system.active_llm: "gemini"
+      llm.gemini.model_name: "gemini-3.5-flash-lite"
+      llm.gemini.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "direct"
+
+  - name: "Exp 4.1.2c: Gemma4 E4B - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e4b_cot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2d: Gemma4 E4B - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e4b_direct"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e4b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "long"
+      experiment.schema_mode: "direct"
+
+  - name: "Exp 4.1.2e: Gemma4 E2B - Chain-of-Thought Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e2b_cot"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.schema_mode: "cot"
+
+  - name: "Exp 4.1.2f: Gemma4 E2B - Direct Prediction Schema"
+    results_dir: "results/exp_4_1_2_cot_vs_direct/gemma4_e2b_direct"
+    overrides:
+      system.active_llm: "ollama"
+      llm.ollama.model_name: "gemma4:e2b"
+      llm.ollama.temperature: 0.0
+      experiment.prompt_version: "short"
+      experiment.schema_mode: "direct"

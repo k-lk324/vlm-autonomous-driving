@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+# Automatically add the root directory to PYTHONPATH
+pythonpath = ["."]
+
+# Restrict test discovery to the root tests/ directory
+testpaths = ["tests"]
+
+# Explicitly ignore the archive and virtual environment directories
+norecursedirs = ["archive", ".venv", ".git"]
